@@ -17,7 +17,6 @@
     --text: #e8ecf1;
     --text-muted: #7a8fa6;
     --green: #2a9d8f;
-    --shadow: 0 8px 32px rgba(0,0,0,0.5);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,11 +29,117 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0;
     overflow-x: hidden;
   }
 
-  /* Header */
+  /* API KEY SCREEN */
+  #apiScreen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 24px;
+  }
+
+  .api-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 36px;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+  }
+
+  .api-card .icon { font-size: 2.8rem; margin-bottom: 16px; }
+
+  .api-card h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .api-card p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .api-card p a {
+    color: var(--accent2);
+    text-decoration: none;
+  }
+
+  .api-input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .api-input-row input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    direction: ltr;
+    transition: border-color 0.2s;
+  }
+
+  .api-input-row input:focus {
+    border-color: var(--accent);
+  }
+
+  .api-input-row input::placeholder {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .api-submit {
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    color: white;
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .api-submit:hover { background: #c62d38; }
+
+  .api-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .api-error {
+    color: #f4a0a7;
+    font-size: 0.82rem;
+    margin-bottom: 10px;
+    display: none;
+  }
+
+  /* MAIN APP */
+  #app { display: none; width: 100%; flex-direction: column; align-items: center; }
+
   .header {
     width: 100%;
     background: linear-gradient(135deg, #0a0f1a 0%, #12203a 100%);
@@ -42,7 +147,6 @@
     padding: 28px 40px 20px;
     text-align: center;
     position: relative;
-    overflow: hidden;
   }
 
   .header::before {
@@ -74,23 +178,31 @@
   .header h1 {
     font-size: 2rem;
     font-weight: 900;
-    letter-spacing: -0.5px;
     color: var(--text);
     line-height: 1.2;
   }
 
-  .header h1 span {
-    color: var(--accent);
-  }
+  .header h1 span { color: var(--accent); }
+  .header p { color: var(--text-muted); font-size: 0.9rem; margin-top: 6px; }
 
-  .header p {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    margin-top: 6px;
-    font-weight: 300;
+  .key-indicator {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--green);
+    cursor: pointer;
+    background: rgba(42,157,143,0.1);
+    border: 1px solid rgba(42,157,143,0.3);
+    border-radius: 8px;
+    padding: 4px 10px;
+    transition: opacity 0.2s;
   }
+  .key-indicator:hover { opacity: 0.7; }
 
-  /* Validity strip */
   .validity-strip {
     width: 100%;
     background: rgba(42, 157, 143, 0.12);
@@ -101,13 +213,8 @@
     color: var(--green);
     font-weight: 500;
   }
+  .validity-strip span { margin: 0 6px; opacity: 0.6; }
 
-  .validity-strip span {
-    margin: 0 6px;
-    opacity: 0.6;
-  }
-
-  /* Main container */
   .container {
     width: 100%;
     max-width: 820px;
@@ -115,11 +222,7 @@
     flex: 1;
   }
 
-  /* Quick buttons */
-  .quick-section {
-    margin-bottom: 28px;
-  }
-
+  .quick-section { margin-bottom: 28px; }
   .quick-label {
     font-size: 0.75rem;
     color: var(--text-muted);
@@ -129,11 +232,7 @@
     margin-bottom: 12px;
   }
 
-  .quick-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+  .quick-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 
   .quick-btn {
     background: var(--surface);
@@ -145,9 +244,7 @@
     font-family: 'Heebo', sans-serif;
     cursor: pointer;
     transition: all 0.2s;
-    font-weight: 400;
   }
-
   .quick-btn:hover {
     border-color: var(--accent);
     color: var(--text);
@@ -155,7 +252,6 @@
     transform: translateY(-1px);
   }
 
-  /* Input area */
   .input-wrapper {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -167,7 +263,6 @@
     transition: border-color 0.2s, box-shadow 0.2s;
     margin-bottom: 32px;
   }
-
   .input-wrapper:focus-within {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(230,57,70,0.1);
@@ -188,10 +283,7 @@
     padding: 10px 0;
     direction: rtl;
   }
-
-  .input-wrapper textarea::placeholder {
-    color: var(--text-muted);
-  }
+  .input-wrapper textarea::placeholder { color: var(--text-muted); }
 
   .send-btn {
     background: var(--accent);
@@ -207,43 +299,19 @@
     transition: all 0.2s;
     color: white;
   }
+  .send-btn:hover:not(:disabled) { background: #c62d38; transform: scale(1.05); }
+  .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .send-btn svg { transform: rotate(180deg); }
 
-  .send-btn:hover:not(:disabled) {
-    background: #c62d38;
-    transform: scale(1.05);
-  }
+  .chat-area { display: flex; flex-direction: column; gap: 20px; }
 
-  .send-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-
-  .send-btn svg {
-    transform: rotate(180deg);
-  }
-
-  /* Chat area */
-  .chat-area {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  /* Messages */
-  .msg {
-    animation: fadeSlide 0.3s ease-out forwards;
-  }
-
+  .msg { animation: fadeSlide 0.3s ease-out forwards; }
   @keyframes fadeSlide {
     from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  .msg-user {
-    display: flex;
-    justify-content: flex-start;
-  }
-
+  .msg-user { display: flex; justify-content: flex-start; }
   .msg-user .bubble {
     background: rgba(230,57,70,0.12);
     border: 1px solid rgba(230,57,70,0.25);
@@ -251,27 +319,17 @@
     padding: 12px 18px;
     max-width: 85%;
     font-size: 0.95rem;
-    color: var(--text);
     line-height: 1.6;
   }
 
-  .msg-ai {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    align-items: flex-start;
-  }
-
+  .msg-ai { display: flex; justify-content: flex-end; gap: 12px; align-items: flex-start; }
   .ai-icon {
-    width: 36px;
-    height: 36px;
+    width: 36px; height: 36px;
     background: linear-gradient(135deg, #1a2235, #243050);
     border: 1px solid var(--border);
     border-radius: 10px;
     flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     font-size: 16px;
   }
 
@@ -282,28 +340,13 @@
     padding: 16px 20px;
     max-width: 85%;
     font-size: 0.93rem;
-    color: var(--text);
     line-height: 1.7;
   }
-
-  .msg-ai .bubble strong {
-    color: var(--accent2);
-    font-weight: 600;
-  }
-
-  .msg-ai .bubble ul {
-    margin: 8px 0 8px 0;
-    padding-right: 20px;
-  }
-
-  .msg-ai .bubble li {
-    margin-bottom: 5px;
-    color: #c5cfd8;
-  }
-
+  .msg-ai .bubble strong { color: var(--accent2); font-weight: 600; }
+  .msg-ai .bubble ul { margin: 8px 0; padding-right: 20px; }
+  .msg-ai .bubble li { margin-bottom: 5px; color: #c5cfd8; }
   .msg-ai .bubble p { margin-bottom: 8px; }
   .msg-ai .bubble p:last-child { margin-bottom: 0; }
-
   .msg-ai .bubble .source-tag {
     display: inline-block;
     margin-top: 10px;
@@ -316,17 +359,13 @@
     font-weight: 500;
   }
 
-  /* Loading */
   .loading-bubble {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px 14px 14px 4px;
     padding: 16px 20px;
-    display: flex;
-    gap: 6px;
-    align-items: center;
+    display: flex; gap: 6px; align-items: center;
   }
-
   .dot {
     width: 7px; height: 7px;
     border-radius: 50%;
@@ -335,40 +374,16 @@
   }
   .dot:nth-child(2) { animation-delay: 0.2s; }
   .dot:nth-child(3) { animation-delay: 0.4s; }
-
   @keyframes bounce {
     0%, 80%, 100% { transform: scale(0.8); opacity: 0.4; }
     40% { transform: scale(1.2); opacity: 1; }
   }
 
-  /* Empty state */
-  .empty-state {
-    text-align: center;
-    padding: 40px 20px;
-    color: var(--text-muted);
-  }
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+  .empty-state .shield { font-size: 3rem; margin-bottom: 14px; opacity: 0.6; }
+  .empty-state h3 { font-size: 1.1rem; color: var(--text); margin-bottom: 8px; font-weight: 600; }
+  .empty-state p { font-size: 0.85rem; line-height: 1.6; max-width: 400px; margin: 0 auto; }
 
-  .empty-state .shield {
-    font-size: 3rem;
-    margin-bottom: 14px;
-    opacity: 0.6;
-  }
-
-  .empty-state h3 {
-    font-size: 1.1rem;
-    color: var(--text);
-    margin-bottom: 8px;
-    font-weight: 600;
-  }
-
-  .empty-state p {
-    font-size: 0.85rem;
-    line-height: 1.6;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-
-  /* Error */
   .error-bubble {
     background: rgba(230,57,70,0.08);
     border: 1px solid rgba(230,57,70,0.25);
@@ -376,242 +391,197 @@
     padding: 12px 16px;
     color: #f4a0a7;
     font-size: 0.88rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: flex; align-items: center; gap: 8px;
   }
 
   @media (max-width: 600px) {
     .header h1 { font-size: 1.4rem; }
     .container { padding: 24px 16px 40px; }
     .msg-user .bubble, .msg-ai .bubble { max-width: 95%; }
+    .api-card { padding: 28px 20px; }
   }
 </style>
 </head>
 <body>
 
-<div class="header">
-  <div class="header-badge">🛡️ פיקוד העורף</div>
-  <h1>מדיניות ההתגוננות <span>לאוכלוסייה</span></h1>
-  <p>שאל כל שאלה – התשובות מבוססות על המסמך הרשמי</p>
+<!-- API KEY SCREEN -->
+<div id="apiScreen">
+  <div class="api-card">
+    <div class="icon">🔑</div>
+    <h2>Enter your Anthropic API Key</h2>
+    <p>
+      Your key is stored only in your browser and never sent anywhere except directly to Anthropic.<br><br>
+      Get a key at <a href="https://console.anthropic.com/api-keys" target="_blank">console.anthropic.com</a>
+    </p>
+    <div class="api-error" id="apiError">❌ Invalid key. Please try again.</div>
+    <div class="api-input-row">
+      <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." />
+      <button class="api-submit" onclick="submitKey()">Start →</button>
+    </div>
+    <div class="api-note">🔒 Stays in your browser only — never shared</div>
+  </div>
 </div>
 
-<div class="validity-strip">
-  בתוקף מ: <strong>שבת, 28.2.2026 08:00</strong> <span>•</span> עד: <strong>שני, 2.3.2026 20:00</strong> <span>•</span> אושר ע"י מפקד פיקוד העורף
-</div>
+<!-- MAIN APP -->
+<div id="app">
+  <div class="header">
+    <div class="key-indicator" onclick="resetKey()" title="Click to change API key">🔑 API Key Active &nbsp;✕</div>
+    <div class="header-badge">🛡️ פיקוד העורף</div>
+    <h1>מדיניות ההתגוננות <span>לאוכלוסייה</span></h1>
+    <p>שאל כל שאלה – התשובות מבוססות על המסמך הרשמי</p>
+  </div>
 
-<div class="container">
+  <div class="validity-strip">
+    בתוקף מ: <strong>שבת, 28.2.2026 08:00</strong> <span>•</span> עד: <strong>שני, 2.3.2026 20:00</strong> <span>•</span> אושר ע"י מפקד פיקוד העורף
+  </div>
 
-  <div class="quick-section">
-    <div class="quick-label">שאלות נפוצות</div>
-    <div class="quick-buttons">
-      <button class="quick-btn" onclick="askQuick('מה ההנחיות לכלל הארץ?')">🗺️ הנחיות כלל הארץ</button>
-      <button class="quick-btn" onclick="askQuick('מה לעשות בעת קבלת התרעה?')">🚨 קבלת התרעה</button>
-      <button class="quick-btn" onclick="askQuick('מהו מרחב מוגן מיטבי ואיך בוחרים אותו?')">🏠 מרחב מוגן</button>
-      <button class="quick-btn" onclick="askQuick('מה מותר ואסור לגבי התקהלויות?')">👥 התקהלויות</button>
-      <button class="quick-btn" onclick="askQuick('מה ההנחיות לנסיעה ברכב בזמן אזעקה?')">🚗 נסיעה ברכב</button>
-      <button class="quick-btn" onclick="askQuick('מה ציוד החירום המומלץ?')">🎒 ציוד חירום</button>
-      <button class="quick-btn" onclick="askQuick('מהם המשקים החיוניים שיכולים לפעול?')">🏭 משק חיוני</button>
-      <button class="quick-btn" onclick="askQuick('מה ההנחיות לבתי חולים?')">🏥 בתי חולים</button>
+  <div class="container">
+    <div class="quick-section">
+      <div class="quick-label">שאלות נפוצות</div>
+      <div class="quick-buttons">
+        <button class="quick-btn" onclick="askQuick('מה ההנחיות לכלל הארץ?')">🗺️ הנחיות כלל הארץ</button>
+        <button class="quick-btn" onclick="askQuick('מה לעשות בעת קבלת התרעה?')">🚨 קבלת התרעה</button>
+        <button class="quick-btn" onclick="askQuick('מהו מרחב מוגן מיטבי ואיך בוחרים אותו?')">🏠 מרחב מוגן</button>
+        <button class="quick-btn" onclick="askQuick('מה מותר ואסור לגבי התקהלויות?')">👥 התקהלויות</button>
+        <button class="quick-btn" onclick="askQuick('מה ההנחיות לנסיעה ברכב בזמן אזעקה?')">🚗 נסיעה ברכב</button>
+        <button class="quick-btn" onclick="askQuick('מה ציוד החירום המומלץ?')">🎒 ציוד חירום</button>
+        <button class="quick-btn" onclick="askQuick('מהם המשקים החיוניים שיכולים לפעול?')">🏭 משק חיוני</button>
+        <button class="quick-btn" onclick="askQuick('מה ההנחיות לבתי חולים?')">🏥 בתי חולים</button>
+      </div>
+    </div>
+
+    <div class="input-wrapper">
+      <textarea
+        id="questionInput"
+        placeholder="שאל שאלה על מדיניות ההתגוננות..."
+        rows="1"
+        onkeydown="handleKey(event)"
+        oninput="autoResize(this)"
+      ></textarea>
+      <button class="send-btn" id="sendBtn" onclick="sendQuestion()">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="chat-area" id="chatArea">
+      <div class="empty-state" id="emptyState">
+        <div class="shield">🛡️</div>
+        <h3>מוכן לענות על שאלותיך</h3>
+        <p>שאל כל שאלה הנוגעת למדיניות ההתגוננות – הנחיות לאזרחים, משק חיוני, מרחבים מוגנים ועוד.</p>
+      </div>
     </div>
   </div>
-
-  <div class="input-wrapper">
-    <textarea
-      id="questionInput"
-      placeholder="שאל שאלה על מדיניות ההתגוננות..."
-      rows="1"
-      onkeydown="handleKey(event)"
-      oninput="autoResize(this)"
-    ></textarea>
-    <button class="send-btn" id="sendBtn" onclick="sendQuestion()">
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-        <line x1="22" y1="2" x2="11" y2="13"/>
-        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-      </svg>
-    </button>
-  </div>
-
-  <div class="chat-area" id="chatArea">
-    <div class="empty-state" id="emptyState">
-      <div class="shield">🛡️</div>
-      <h3>מוכן לענות על שאלותיך</h3>
-      <p>שאל כל שאלה הנוגעת למדיניות ההתגוננות – הנחיות לאזרחים, משק חיוני, מרחבים מוגנים ועוד.</p>
-    </div>
-  </div>
-
 </div>
 
 <script>
-// Full document content for context
 const DOCUMENT_CONTEXT = `
 מסמך: מדיניות ההתגוננות לאוכלוסייה – פיקוד העורף
 תאריכי תוקף: שבת 28.2.2026 שעה 08:00 עד יום שני 2.3.2026 שעה 20:00
-אושרה על ידי מפקד פיקוד העורף.
 
 == נספח א' – הנחיות התגוננות לאזרח ==
 אזורי הנחיות: כל הארץ
-פעילות הכרחית:
-- התקהלויות ושירותים: אין לקיים התקהלויות בשטח פתוח ובמבנה. (כולל: מרכזי קניות, מופעי בידור, חתונות, בתי כנסת, פעילות תרבות, ספורט עממי, מכוני כושר לבוגרים מעל 18)
-- פעילויות חינוכיות: אין לקיים פעילויות חינוכיות. (כולל: מעונות יום, משפחתונים, בתי ספר, צהרונים, חינוך מיוחד, קייטנות, תנועות נוער, חוגים, השכלה גבוהה)
-- מקומות עבודה: אין לקיים פעילות, למעט משק חיוני.
-- משק חיוני: צמצום פעילות תחת הגבלות לשירותים חיוניים.
+- התקהלויות ושירותים: אין לקיים התקהלויות בשטח פתוח ובמבנה (מרכזי קניות, מופעי בידור, חתונות, בתי כנסת, ספורט עממי, מכוני כושר)
+- פעילויות חינוכיות: אין לקיים (מעונות יום, בתי ספר, קייטנות, תנועות נוער, השכלה גבוהה)
+- מקומות עבודה: אין לקיים פעילות, למעט משק חיוני
+- משק חיוני: צמצום פעילות תחת הגבלות
 
 מונחים מקצועיים:
-- מרחב מוגן תקני: ממ"ד, ממ"ק, ממ"מ, מקלט (ציבורי ומשותף) בלבד.
-- מרחב מוגן מיטבי: המרחב הטוב ביותר שניתן להגיע אליו בזמן ההתגוננות. "הכי מוגן שיש".
-- זמן התגוננות: זמן ההגעה למרחב המוגן (תלוי ביישוב).
-- מבנה: חלל בעל תקרת בטון, קירות בטון/בלוקים, שטח חלונות עד 15% משטח הרצפה.
-- שטח פתוח: מקומות שאינם בתוך מבנה, כולל בנייה קלה, קרוונים, מבנים מגבס/עץ.
+- מרחב מוגן תקני: ממ"ד, ממ"ק, ממ"מ, מקלט בלבד
+- מרחב מוגן מיטבי: הכי מוגן שניתן להגיע אליו בזמן ההתגוננות
+- זמן התגוננות: זמן ההגעה למרחב המוגן (תלוי ביישוב)
+- מבנה: תקרת בטון, קירות בטון/בלוקים, חלונות עד 15% משטח הרצפה
+- שטח פתוח: בנייה קלה, קרוונים, מבנים מגבס/עץ
 
-== נספח ב' – מדרגי ההנחיות במשק החיוני ==
-עקרון מוביל: פעילות 'בסמוך למרחב מוגן תקני' או 'בתוך מרחב מוגן תקני'.
-חישוב: 0.5 מ"ר לאדם משטח המרחב המוגן התקני.
+== נספח ב' – מדרגי המשק החיוני ==
+מתקן מקבל קהל: הנגשת שירותים מקוונים, צמצום נוכחות, פעילות בסמוך למרחב מוגן תקני
+מתקן שאינו מקבל קהל: צמצום נוכחות, פעילות בסמוך למרחב מוגן תקני
+עובדים בשטחים פתוחים: צמצום נוכחות, ציוד מיגון אישי אם אין גישה למרחב מוגן
+ענף הבנייה: בקבלת התרעה – מרחב מוגן תקני או מרחב מוגן מוגמר
+סופרמרקטים ומכולות: פעילות בסמוך למרחב מוגן תקני
+אוטובוסים עירוניים: לעצור, לפתוח דלתות, לכריז להיכנס למבנה קרוב
+אוטובוסים בין-עירוניים: לעצור, לפתוח דלתות, נוסעים מתכופפים מתחת לקו חלונות
+רכבת ישראל: להאט ל-30 קמ"ש, עצירה בתחנה הקרובה, נוסעים מתכופפים
+רכבת קלה עילית: לעצור במקום בטוח, לפתוח דלתות, נוסעים מתכופפים
+רכבת קלה תחתית: להמשיך בנסיעה תת-קרקעית, "יש להישאר במקומותיכם"
+קופות חולים / מרפאות: צמצום נוכחות, פעילות בסמוך למרחב מוגן תקני
+בתי חולים עם סקר מיגון: לפעול באזורים ירוק, כחול, צהוב
+בתי חולים ללא סקר מיגון: להעביר מחלקות: 1) מרחב מוגן תקני 2) מרחב פנימי בטון שתי תקרות 3) מרחב פנימי קירות ללא פתחים
+מכוני דיאליזה: פעילות בתוך מרחב מוגן תקני בלבד
+מוסדות סיעודיים: כמו בתי חולים
+מרכזי יום לאוכלוסיות רווחה: אין לקיים פעילות
 
-פעולות מחייבות בכל מדרגי המדיניות:
-- אמצעי התרעה: יישומון פיקוד העורף פעיל עם שירותי מיקום, מערכת נופר/נופרית.
-- מיגון: כשירות המרחב המוגן, שילוט, ציוד אישי.
-- מידע: הנגשת שירותים מקוונים, שילוט הנחיות, תדרוך עובדים.
+== נספח ג' – הנחיות מצילות חיים ==
+במבנה: להיכנס לממ"ד/ממ"ק/מקלט, לסגור דלת ולסובב ידית 90 מעלות, לסגור חלון פלדה
+בחדר מדרגות: לשהות בגרם המדרגות, לא בחלל הקומה
+בחלל פנימי: צמוד לקיר פנימי, מתחת לקו חלונות, לא מול הדלת
+בחוץ: למיגון הכי קרוב. אם אי אפשר – לשכב ולהגן על הראש
+ברכב: לעצור, לצאת מהרכב, למרחב מוגן. אם לא ניתן – לצאת, להתרחק, לשכב. רק אם לא ניתן לצאת – לפתוח חלונות ולהתכופף
 
-הנחיות לסקטור החיוני – מדרג פעילות הכרחית:
-מתקן מקבל קהל:
-- הנגשת שירותים מקוונים לצמצום התקהלות
-- צמצום נוכחות פיזית למינימום
-- פעילות במקום שניתן להגיע ממנו למרחב מוגן תקני בזמן ההתגוננות, או בתוך מרחב מוגן תקני
-- בקבלת התרעה: עובדים וקהל נכנסים למרחב מוגן תקני בלבד
+בחירת מרחב מוגן לפי עדיפות:
+1. ממ"ד, ממ"ק, מקלט משותף
+2. מקלט ציבורי, מרחב מוגן תקני במוסד חינוכי
+3. חדר מדרגות פנימי (בניין מעל 3 קומות – 2 קומות מעל; מתחת ל-3 קומות – קומה אמצעית; לא קומת כניסה)
+4. חלל פנימי מוקף קירות, מינימום חלונות
 
-מתקן שאינו מקבל קהל:
-- צמצום נוכחות פיזית
-- פעילות בסמוך למרחב מוגן תקני
-- בקבלת התרעה: עובדים למרחב מוגן תקני
+דגשים: לא להימצא ברחבת הכניסה, להשאיר דלת כניסה פתוחה לציבור
+במבנה קל/קרוון/מגבס: לצאת מהמבנה ולמרחב מוגן מיטבי
 
-עובדים בשטחים פתוחים:
-- צמצום נוכחות פיזית
-- עובדים ללא גישה למרחב מוגן תקני – עבודה עם ציוד מיגון אישי
-- (הנחיות אלה אינן חלות על נהגים)
+ציוד חירום: מים ומזון ל-3 ימים, תאורת חירום, פנס, עזרה ראשונה, תרופות ומרשמים, רדיו, מטענים ניידים, ציוד מיוחד לפי צרכי המשפחה
 
-ענף הבנייה (אתרי בנייה מנופאים ועגורנים):
-- בקבלת התרעה: כניסה למרחב מוגן תקני, או מרחב מוגן מוגמר עם פרטי מסגרות, חלון ודלת מאושרים
+אמצעי התרעה: יישומון פיקוד העורף, פורטל oref.org.il, צופרים, ערוצי תקשורת, Cell Broadcast
 
-רשתות שיווק, סופרמרקטים ומכולות:
-- פעילות במקום שניתן להגיע ממנו למרחב מוגן תקני
-- בקבלת התרעה: עובדים וקהל למרחב מוגן תקני
-
-אוטובוסים עירוניים:
-- צמצום קווים בהתאם להנחיות משרד התחבורה
-- בקבלת התרעה: לעצור בצד הדרך, לפתוח דלתות, לכריז: "אזעקה, יש להיכנס במהירות למבנה קרוב או להתכופף מתחת לקו חלונות ולהגן על הראש באמצעות הידיים"
-
-אוטובוסים בין-עירוניים:
-- בקבלת התרעה: לעצור בצד הדרך, לפתוח דלתות, לכריז: "אזעקה, יש להתכופף מתחת לקו חלונות ולהגן על הראש"
-
-רכבת ישראל:
-- בקבלת התרעה: 
-  * רכבת בנסיעה: להאט ל-30 קמ"ש עד לתחנה הקרובה, נוסעים מתכופפים מתחת לקו חלונות
-  * רכבת בתחנה: לפתוח דלתות, להישאר ברכבת ולהתכופף
-  * תחנות: עובדים וקהל למרחב מוגן מיטבי
-
-רכבת קלה קו עילי:
-- לעצור במקום בטוח, לפתוח דלתות, כריזה: להתכופף מתחת לקו חלונות
-
-רכבת קלה קו תחתי:
-- תמשיך בנסיעה במקטע תת-קרקעי ללא הנחיות מיוחדות
-- אם קרובה ליציאה מהמנהרה: תעצור במנהרה
-- כריזה: "אזעקה, יש להישאר במקומותיכם"
-- בתחנה תת-קרקעית: להישאר בתחנה
-
-קופות חולים, מרפאות חוץ, טיפות חלב:
-- צמצום נוכחות
-- פעילות בסמוך למרחב מוגן תקני
-- בקבלת התרעה: סגל וקהל למרחב מוגן תקני
-
-בתי חולים:
-- בתי חולים עם סקר מיגון: לפעול באזורים ירוק, כחול וצהוב
-- בתי חולים ללא סקר מיגון: להעביר מחלקות לפי סדר עדיפויות: 1) מרחב מוגן תקני, 2) מרחב פנימי קירות בטון עם שתי תקרות, 3) מרחב פנימי עם קירות ללא פתחים ושתי תקרות
-- בקבלת התרעה: סגל וקהל למרחב מוגן מיטבי
-
-מכוני דיאליזה:
-- קיום פעילות בתוך מרחב מוגן תקני בלבד
-
-מוסדות סיעודיים: כמו בתי חולים (סקר מיגון / ללא סקר)
-
-מסגרות רווחה חוץ ביתיות:
-- פעילות בתוך מבנה או בסמוך למרחב מוגן תקני
-- בקבלת התרעה: סגל ודיירים למרחב הכי מוגן
-
-מרכזי יום בקהילה וברשויות לאוכלוסיות רווחה:
-- אין לקיים פעילות
-
-== נספח ג' – הכנת המרחב המוגן והנחיות מצילות חיים ==
-
-הנחיות מצילות חיים בעת קבלת התרעה על ירי רקטות:
-
-שוהים במבנה:
-- להיכנס לממ"ד, ממ"ק, ממ"מ, מקלט, מחסה ציבורי, חדר מדרגות פנימי, חלל פנימי
-- בממ"ד/מקלט: לסגור דלת, לסובב ידית 90 מעלות, לסגור חלון פלדה וחלון זכוכית
-- בחדר מדרגות: לשהות בגרם המדרגות (לא בחלל הקומה)
-- בחלל פנימי: לשבת צמוד לקיר פנימי, מתחת לקו חלונות, לא מול הדלת
-
-שוהים בחוץ:
-- להיכנס למיגון הכי קרוב
-- אם אי אפשר: לשכב על הקרקע ולהגן על הראש עם הידיים
-
-נוסעים ברכב:
-- לעצור בצד הדרך, לצאת מהרכב, להיכנס למרחב מוגן מיטבי
-- אם לא ניתן: לצאת מהרכב, להתרחק מהרכב, לשכב ולהגן על הראש
-- רק אם לא ניתן לצאת: לפתוח חלונות, להתכופף מתחת לקו חלונות
-
-תחבורה ציבורית:
-- אוטובוס בין-עירוני: הנהג עוצר, פותח דלתות, נוסעים מתכופפים מתחת לקו חלונות
-- אוטובוס עירוני: הנהג עוצר ופותח דלתות לכניסה למיגון קרוב; אם לא – להתכופף
-- רכבת: להאט ל-30 קמ"ש, נוסעים מתכופפים מתחת לקו חלונות
-
-בחירת המרחב המוגן לפי עדיפות:
-1. ממ"ד, ממ"ק, מקלט משותף בבניין (הבחירה המועדפת)
-2. מקלט ציבורי, מרחב מוגן תקני במוסד חינוכי, מחסה ציבורי מאושר
-3. "מקום טוב באמצע":
-   א. חדר מדרגות פנימי (ללא חלונות) – בבניין מעל 3 קומות: עם לפחות 2 קומות מעל. בבניין מתחת ל-3 קומות: קומה אמצעית. לא בקומת הכניסה.
-   ב. חלל פנימי מוקף קירות, מינימום חלונות – לשבת צמוד לקיר פנימי, מתחת לקו חלונות, לא מול הדלת
-
-דגשים חשובים:
-- במבנה קל, קרוון, מגבס/עץ: לצאת ולהיכנס למרחב מוגן מיטבי
-- לא להימצא ברחבת הכניסה לבניין (סיכון לרסיסים)
-- להשאיר דלת כניסה לבניין פתוחה לציבור
-- להישאר במרחב המוגן עד הנחיה מפורשת מפיקוד העורף
-
-ציוד חירום:
-- מים ומזון לשלושה ימים לפחות
-- תאורת חירום
-- פנס וסוללות
-- ערכת עזרה ראשונה
-- תרופות ומרשמים מודפסים
-- רדיו וסוללות
-- מטענים ניידים לנייד
-- ציוד מיוחד לפי צרכי המשפחה (תינוקות, קשישים, בעלי חיים)
-
-אמצעי התרעה:
-- יישומון פיקוד העורף (התרעה אישית לפי מיקום, 10 אזורי עניין)
-- פורטל החירום הלאומי (oref.org.il) – לצליל ותצוגה
-- צופרי פיקוד העורף
-- ערוצי תקשורת (טלוויזיה, רדיו, אינטרנט)
-- "מסר אישי" Cell Broadcast – הודעות ישירות לנייד באירועי חירום רחבי היקף
-
-== נספח ד' – מסרים ודגשים יומיים ==
-- ההגנה המיטבית: שילוב מערכות הגנה + התנהגות נכונה של האזרחים
-- יש להיכנס למרחב המוגן עוד לפני קבלת התרעה אם הוזהרת שהתרעות צפויות בדקות הקרובות
-- אין לצאת מהמרחב המוגן גם לא בחלוף 10 דקות מרגע קבלת התרעה
-- יש להימנע משהייה בחוץ ולמצמצם נסיעות שלא לצורך
-- חלון הפלדה בממ"ד / מקלט – חייב להיות סגור
-- אין לצאת לצלם יירוטים – מסכן חיים!
+== נספח ד' – מסרים יומיים ==
+- להיכנס למרחב המוגן לפני התרעה אם הוזהרת שצפויות התרעות
+- לא לצאת מהמרחב המוגן גם לא אחרי 10 דקות
+- להימנע משהייה בחוץ ולצמצם נסיעות
+- חלון הפלדה בממ"ד חייב להיות סגור
+- אין לצאת לצלם יירוטים
 - מקורות מידע: oref.org.il, אפליקציית פיקוד העורף, מוקד 104, וואטסאפ 052-9104104
 
 == נספח ו' – החרגות ==
-כל אזורי ההנחיה:
-- ניתן להפעיל מסגרות לילדי עובדים חיוניים בשעת חירום – בתוך מרחב מוגן תקני בלבד:
-  * מעונות יום לגילאי לידה עד 3
-  * "שמרטפיות" לגילאי 3 עד 12 לילדי עובדים חיוניים במערכת הבריאות
+כל אזורי ההנחיה: ניתן להפעיל מסגרות לילדי עובדים חיוניים בתוך מרחב מוגן תקני בלבד:
+- מעונות יום לגילאי לידה עד 3
+- שמרטפיות לגילאי 3-12 לילדי עובדים חיוניים במערכת הבריאות
 `;
 
+let apiKey = sessionStorage.getItem('oref_api_key') || '';
 let isLoading = false;
+
+// Auto-show app if key exists in session
+if (apiKey) showApp();
+
+function submitKey() {
+  const val = document.getElementById('apiKeyInput').value.trim();
+  if (!val.startsWith('sk-ant-')) {
+    document.getElementById('apiError').style.display = 'block';
+    return;
+  }
+  apiKey = val;
+  sessionStorage.setItem('oref_api_key', apiKey);
+  showApp();
+}
+
+document.getElementById('apiKeyInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') submitKey();
+});
+
+function showApp() {
+  document.getElementById('apiScreen').style.display = 'none';
+  const app = document.getElementById('app');
+  app.style.display = 'flex';
+}
+
+function resetKey() {
+  sessionStorage.removeItem('oref_api_key');
+  apiKey = '';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('apiScreen').style.display = 'flex';
+  document.getElementById('apiKeyInput').value = '';
+}
+
 const chatArea = document.getElementById('chatArea');
 const emptyState = document.getElementById('emptyState');
 const input = document.getElementById('questionInput');
@@ -623,10 +593,7 @@ function autoResize(el) {
 }
 
 function handleKey(e) {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    sendQuestion();
-  }
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendQuestion(); }
 }
 
 function askQuick(question) {
@@ -643,20 +610,23 @@ async function sendQuestion() {
   sendBtn.disabled = true;
   if (emptyState) emptyState.style.display = 'none';
 
-  // Add user message
   addMessage('user', question);
   input.value = '';
   input.style.height = 'auto';
 
-  // Add loading
   const loadingId = addLoading();
 
   try {
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
+        model: 'claude-opus-4-6',
         max_tokens: 1000,
         system: `אתה עוזר מומחה למדיניות ההתגוננות של פיקוד העורף. 
 ענה בעברית בלבד על שאלות הנוגעות למדיניות ההתגוננות.
@@ -670,14 +640,19 @@ async function sendQuestion() {
 
     removeLoading(loadingId);
 
+    if (response.status === 401) {
+      addError('Invalid API key. Click "API Key Active" at the top to enter a new one.');
+      isLoading = false; sendBtn.disabled = false; return;
+    }
     if (!response.ok) throw new Error('API error');
+
     const data = await response.json();
     const answer = data.content?.[0]?.text || 'לא הצלחתי לקבל תשובה.';
     addMessage('ai', answer);
 
   } catch (err) {
     removeLoading(loadingId);
-    addError('אירעה שגיאה בקבלת התשובה. נסה שוב.');
+    addError('Connection error. Please try again.');
   }
 
   isLoading = false;
@@ -688,7 +663,6 @@ async function sendQuestion() {
 function addMessage(type, text) {
   const div = document.createElement('div');
   div.className = `msg msg-${type}`;
-
   if (type === 'user') {
     div.innerHTML = `<div class="bubble">${escapeHtml(text)}</div>`;
   } else {
@@ -697,24 +671,16 @@ function addMessage(type, text) {
       <div class="bubble">${formatAnswer(text)}<span class="source-tag">📄 מבוסס על מסמך פיקוד העורף</span></div>
     `;
   }
-
   chatArea.appendChild(div);
   div.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  return div;
 }
 
 let loadingCounter = 0;
 function addLoading() {
   const id = 'load-' + (++loadingCounter);
   const div = document.createElement('div');
-  div.className = 'msg msg-ai';
-  div.id = id;
-  div.innerHTML = `
-    <div class="ai-icon">🛡️</div>
-    <div class="loading-bubble">
-      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-    </div>
-  `;
+  div.className = 'msg msg-ai'; div.id = id;
+  div.innerHTML = `<div class="ai-icon">🛡️</div><div class="loading-bubble"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
   chatArea.appendChild(div);
   div.scrollIntoView({ behavior: 'smooth', block: 'end' });
   return id;
@@ -732,19 +698,15 @@ function addError(msg) {
   chatArea.appendChild(div);
 }
 
-function escapeHtml(text) {
-  return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function escapeHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
 function formatAnswer(text) {
-  // Convert markdown-like to HTML
   let html = escapeHtml(text);
-  // Bold
   html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-  // Bullets
   html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
   html = html.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
-  // Line breaks
   html = html.replace(/\n\n/g, '</p><p>');
   html = html.replace(/\n/g, '<br>');
   html = '<p>' + html + '</p>';
